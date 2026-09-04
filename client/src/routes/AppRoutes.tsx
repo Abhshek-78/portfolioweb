@@ -1,0 +1,55 @@
+import { Routes, Route } from "react-router-dom";
+
+import MainLayout from "../layouts/MainLayout";
+
+import Home from "../pages/Home/Home";
+import Projects from "../pages/project/Project";
+import Blog from "../pages/Blog/Blog";
+import Contact from "../pages/contact/Contact";
+import NotFound from "../pages/notfound/NotFound";
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <MainLayout>
+            <Home />
+          </MainLayout>
+        }
+      />
+
+      <Route
+        path="/projects"
+        element={
+          <MainLayout>
+            <Projects />
+          </MainLayout>
+        }
+      />
+
+      <Route
+        path="/blog"
+        element={
+          <MainLayout>
+            <Blog />
+          </MainLayout>
+        }
+      />
+
+      <Route
+        path="/contact"
+        element={
+          <MainLayout>
+            <Contact />
+          </MainLayout>
+        }
+      />
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+export default AppRoutes;
