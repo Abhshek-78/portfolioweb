@@ -6,6 +6,7 @@ import Home from "../pages/Home/Home";
 import Projects from "../pages/project/Project";
 import Blog from "../pages/Blog/Blog";
 import Contact from "../pages/contact/Contact";
+import AdminProjects from "../pages/admin/AdminProjects";
 import NotFound from "../pages/notfound/NotFound";
 
 function AppRoutes() {
@@ -46,6 +47,9 @@ function AppRoutes() {
           </MainLayout>
         }
       />
+
+      <Route path="/admin" element={<AdminProjects />} />
+      <Route path="/admin/projects" element={<AdminProjects />} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>
