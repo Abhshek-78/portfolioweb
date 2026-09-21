@@ -4,8 +4,10 @@ const projectRoutes=require('./routes/projectRoute');
 const cors = require("cors");
 const mongoose = require("mongoose");
 const connectDB = require("./config/db");
+const authRoutes = require("router");
 const app = express();
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 app.use(cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
