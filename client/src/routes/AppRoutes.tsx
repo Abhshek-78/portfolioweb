@@ -8,7 +8,8 @@ import Blog from "../pages/Blog/Blog";
 import Contact from "../pages/contact/Contact";
 import AdminProjects from "../pages/admin/AdminProjects";
 import NotFound from "../pages/notfound/NotFound";
-
+import AdminLogin from "../pages/admin/AdminLogin";
+import AdminDashboard from "../pages/admin/AdminDashboard";
 function AppRoutes() {
   return (
     <Routes>
@@ -47,7 +48,8 @@ function AppRoutes() {
           </MainLayout>
         }
       />
-
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin" element={<AdminDashboard />} />
       <Route path="/admin" element={<AdminProjects />} />
       <Route path="/admin/projects" element={<AdminProjects />} />
 

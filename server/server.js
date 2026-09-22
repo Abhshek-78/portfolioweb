@@ -7,10 +7,13 @@ const connectDB = require("./config/db");
 const authRoutes = require("router");
 const app = express();
 app.use(express.json());
+const cookieParser = require("cookie-parser");
 app.use("/api/auth", authRoutes);
+app.use(cookieParser());
 app.use(cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
 }));
 
 
