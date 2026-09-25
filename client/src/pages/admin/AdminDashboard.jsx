@@ -1,25 +1,32 @@
 
+import { useAuth } from "../../context/AuthContext";
 const AdminDashboard = () => {
+
+  const {
+    admin,
+    isAuthenticated,
+    loading
+  } = useAuth();
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
   return (
     <div>
+
       <h1>Admin Dashboard</h1>
 
-      <div>
-        <h2>Projects</h2>
-        <p>Manage your portfolio projects.</p>
-      </div>
+      <p>
+        Welcome, {admin?.email}
+      </p>
 
-      <div>
-        <h2>Skills</h2>
-        <p>Manage your skills.</p>
-      </div>
+      <p>
+        Authentication:
+        {isAuthenticated ? " Verified" : " Not Verified"}
+      </p>
 
-      <div>
-        <h2>Blog</h2>
-        <p>Manage technical articles.</p>
-      </div>
     </div>
   );
 };
-
 export default AdminDashboard;

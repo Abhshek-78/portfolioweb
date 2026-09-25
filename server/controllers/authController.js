@@ -96,9 +96,29 @@ const getCurrentAdmin = async (req, res) => {
   }
 };
 
+const logoutAdmin = async (req, res) => {
+  try {
+    res.cookie("admin_token", "", {
+      httpOnly: true,
+      expires: new Date(0)
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Logged out successfully"
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 module.exports = {
   createAdmin,
     createAdmin,
     loginAdmin,
-    getCurrentAdmin
+    getCurrentAdmin,
+    logoutAdmin,
 };
