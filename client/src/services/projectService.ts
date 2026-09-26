@@ -16,7 +16,7 @@ interface DeleteResponse {
   message: string;
 }
 
-export const getProjects = async (): Promise<ProjectsResponse> => {
+export const fetchProjects = async (): Promise<ProjectsResponse> => {
   const response = await api.get<ProjectsResponse>("/projects");
 
   return response.data;

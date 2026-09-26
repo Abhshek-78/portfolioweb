@@ -4,17 +4,19 @@ const projectRoutes=require('./routes/projectRoute');
 const cors = require("cors");
 const mongoose = require("mongoose");
 const connectDB = require("./config/db");
-const authRoutes = require("router");
+const authRoutes = require("./routes/authRoutes");
 const app = express();
-app.use(express.json());
 const cookieParser = require("cookie-parser");
-app.use("/api/auth", authRoutes);
+const skillRoutes = require("./routes/skillRoutes");
+app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
 }));
+app.use("/api/auth", authRoutes);
+
 
 
 app.use("/api/projects", (req, res, next) => {
@@ -32,7 +34,7 @@ app.get('/',(req,res)=>{
     res.send('server in live ');
 });
 
-
+app.use("/api/skills", skillRoutes);
 const startServer = async () => {
     try {
         await connectDB();
