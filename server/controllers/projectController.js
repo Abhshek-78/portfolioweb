@@ -3,9 +3,10 @@ const Project = require("../models/Project");
 const createProject = async (req, res) => {
   try {
     const project = await Project.create(req.body);
-    res.status(201).json({ message: "success", project });
+    res.status(201).json({ success: true, project });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    const statusCode = error.name === "ValidationError" ? 400 : 500;
+    res.status(statusCode).json({ success: false, message: error.message });
   }
 };
 const getProject=async(req,res)=>{

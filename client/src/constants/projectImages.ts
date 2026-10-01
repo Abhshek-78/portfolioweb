@@ -6,6 +6,10 @@ const imageModules = import.meta.glob(
 ) as Record<string, string>;
 
 export function getProjectImage(filename: string): string {
+  if (/^https?:\/\//i.test(filename)) {
+    return filename;
+  }
+
   const match = Object.entries(imageModules).find(([path]) =>
     path.endsWith(filename)
   );

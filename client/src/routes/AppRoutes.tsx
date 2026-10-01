@@ -59,6 +59,14 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/admin/projects"
         element={
           <ProtectedRoute>

@@ -12,21 +12,27 @@ interface Project {
   title: string;
   description: string;
   technologies: string[];
+  image?: string;
   github?: string;
+  live?: string;
 }
 
 interface ProjectFormData {
   title: string;
   description: string;
   technologies: string;
+  image: string;
   github: string;
+  live: string;
 }
 
 const initialFormData: ProjectFormData = {
   title: "",
   description: "",
   technologies: "",
+  image: "",
   github: "",
+  live: "",
 };
 
 const AdminProjects = () => {
@@ -130,7 +136,9 @@ const AdminProjects = () => {
           .map((technology) => technology.trim())
           .filter(Boolean),
 
+        image: formData.image.trim() || undefined,
         github: formData.github.trim() || undefined,
+        live: formData.live.trim() || undefined,
       };
 
       if (editingId) {
@@ -169,7 +177,9 @@ const AdminProjects = () => {
       title: project.title,
       description: project.description,
       technologies: project.technologies.join(", "),
+      image: project.image || "",
       github: project.github || "",
+      live: project.live || "",
     });
 
     setError("");
@@ -314,6 +324,23 @@ const AdminProjects = () => {
             </p>
           </div>
 
+          {/* Image */}
+
+          <div>
+            <label className="mb-2 block text-sm">
+              Image URL
+            </label>
+
+            <input
+              type="url"
+              name="image"
+              value={formData.image}
+              onChange={handleChange}
+              placeholder="https://example.com/project.png"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-blue-500"
+            />
+          </div>
+
           {/* GitHub */}
 
           <div>
@@ -327,6 +354,23 @@ const AdminProjects = () => {
               value={formData.github}
               onChange={handleChange}
               placeholder="https://github.com/username/project"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-blue-500"
+            />
+          </div>
+
+          {/* Live Demo */}
+
+          <div>
+            <label className="mb-2 block text-sm">
+              Live Demo URL
+            </label>
+
+            <input
+              type="url"
+              name="live"
+              value={formData.live}
+              onChange={handleChange}
+              placeholder="https://example.com"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 outline-none focus:border-blue-500"
             />
           </div>

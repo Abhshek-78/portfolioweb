@@ -8,10 +8,21 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 const cookieParser = require("cookie-parser");
 const skillRoutes = require("./routes/skillRoutes");
+const allowedOrigins = new Set([
+    process.env.CLIENT_URL,
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+].filter(Boolean));
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.has(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Origin is not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
 }));

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -8,10 +8,16 @@ import {
   useTransform,
 } from "framer-motion";
 import SkillCard from "../Skills/SkillCard";
-import { skills } from "../../constants/skill";
 import { iconMap } from "../Skills/iconMap";
+import { fetchSkills } from "../../services/skillService";
 
-type Skill = (typeof skills)[number];
+interface Skill {
+  _id: string;
+  name: string;
+  category: string;
+  level: number;
+  icon?: string;
+}
 
 function TiltCard({ selected, onClose }: { selected: Skill; onClose: () => void }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -75,7 +81,7 @@ function TiltCard({ selected, onClose }: { selected: Skill; onClose: () => void 
         </button>
 
         <div className="flex justify-center text-6xl text-[#FACC15]">
-          {iconMap[selected.name]}
+          {iconMap[selected.icon || selected.name]}
         </div>
 
         <div className="mt-4 flex justify-center">
@@ -108,6 +114,33 @@ function TiltCard({ selected, onClose }: { selected: Skill; onClose: () => void 
 function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<Skill | null>(null);
+  const [skills, setSkills] = useState<Skill[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const loadSkills = async () => {
+      try {
+        const response = await fetchSkills();
+        setSkills(
+          response.skills.map((skill) => ({
+            _id: skill._id,
+            name: skill.name,
+            category: skill.category,
+            level: skill.proficiency,
+            icon: skill.icon,
+          })),
+        );
+      } catch (loadError) {
+        console.error(loadError);
+        setError("Failed to load skills.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void loadSkills();
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -150,14 +183,16 @@ function Skills() {
           transition={{ duration: 0.6 }}
           className="relative mt-14 h-[520px] w-full overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] sm:h-[600px] md:h-[680px]"
         >
-          {skills.map((skill, index) => (
+          {loading && <p className="p-6 text-center text-zinc-400">Loading skills...</p>}
+          {error && <p className="p-6 text-center text-red-400">{error}</p>}
+          {!loading && !error && skills.map((skill, index) => (
             <SkillCard
-              key={skill.name}
+              key={skill._id}
               index={index}
               name={skill.name}
               level={skill.level}
               category={skill.category}
-              icon={iconMap[skill.name]}
+              icon={iconMap[skill.icon || skill.name]}
               containerRef={containerRef}
               isSelected={selected?.name === skill.name}
               onSelect={() => setSelected(skill)}
