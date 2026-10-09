@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const SKILL_CATEGORIES = require("../constants/skillCategories");
 
 const skillSchema = new mongoose.Schema(
   {
@@ -11,6 +12,7 @@ const skillSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
+      enum: SKILL_CATEGORIES,
       trim: true,
     },
 

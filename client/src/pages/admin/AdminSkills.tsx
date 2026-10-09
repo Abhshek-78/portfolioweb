@@ -7,7 +7,7 @@ import {
   updateSkill,
   deleteSkill,
 } from "../../services/skillService";
-import type { Skill, SkillFormData } from "../../types/skill";
+import { skillCategories, type Skill, type SkillFormData } from "../../types/skill";
 import { iconMap } from "../../components/Skills/iconMap";
 import AdminAlert from "../../components/admin/AdminAlert";
 import { inputClass, labelClass, panelClass } from "../../components/admin/adminStyles";
@@ -18,8 +18,6 @@ const initialFormData: SkillFormData = {
   proficiency: 50,
   icon: "",
 };
-
-const categories = ["Frontend", "Backend", "AI", "Cybersecurity", "Database", "Tools"];
 
 const AdminSkills = () => {
   const [skills, setSkills] = useState<Skill[]>([]);
@@ -195,9 +193,9 @@ const AdminSkills = () => {
               <div>
                 <label className={labelClass}>Category</label>
                 <select name="category" value={formData.category} onChange={handleChange} className={inputClass}>
-                  {categories.map((c) => (
-                    <option key={c} value={c} className="bg-black">
-                      {c}
+                  {skillCategories.map((category) => (
+                    <option key={category} value={category} className="bg-black">
+                      {category}
                     </option>
                   ))}
                 </select>

@@ -1,4 +1,22 @@
 const Skill = require("../models/Skill");
+const SKILL_CATEGORIES = require("../constants/skillCategories");
+
+const validateSkillPayload = ({ name, category, proficiency }) => {
+  if (!name?.trim() || !category?.trim() || proficiency === undefined) {
+    return "Name, category and proficiency are required";
+  }
+
+  if (!SKILL_CATEGORIES.includes(category.trim())) {
+    return `Category must be one of: ${SKILL_CATEGORIES.join(", ")}`;
+  }
+
+  const numericProficiency = Number(proficiency);
+  if (!Number.isFinite(numericProficiency) || numericProficiency < 0 || numericProficiency > 100) {
+    return "Proficiency must be a number between 0 and 100";
+  }
+
+  return null;
+};
 
 // GET all skills
 const getSkills = async (req, res) => {
@@ -32,21 +50,18 @@ const createSkill = async (req, res) => {
       icon,
     } = req.body;
 
-    if (
-      !name ||
-      !category ||
-      proficiency === undefined
-    ) {
+    const validationError = validateSkillPayload({ name, category, proficiency });
+    if (validationError) {
       return res.status(400).json({
         success: false,
-        message: "Name, category and proficiency are required",
+        message: validationError,
       });
     }
 
     const skill = await Skill.create({
       name,
       category,
-      proficiency,
+      proficiency: Number(proficiency),
       icon,
     });
 
@@ -68,10 +83,22 @@ const createSkill = async (req, res) => {
 const updateSkill = async (req, res) => {
   try {
     const { id } = req.params;
+    const validationError = validateSkillPayload(req.body);
+    if (validationError) {
+      return res.status(400).json({
+        success: false,
+        message: validationError,
+      });
+    }
 
     const skill = await Skill.findByIdAndUpdate(
       id,
-      req.body,
+      {
+        name: req.body.name.trim(),
+        category: req.body.category.trim(),
+        proficiency: Number(req.body.proficiency),
+        icon: req.body.icon?.trim() || "",
+      },
       {
         new: true,
         runValidators: true,
