@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FolderKanban, Wrench, ArrowUpRight } from "lucide-react";
+import { FolderKanban, Wrench, ArrowUpRight, UserRound, GraduationCap, BriefcaseBusiness } from "lucide-react";
 import { panelClass } from "../../components/admin/adminStyles";
 
 const cards = [
   { to: "/admin/projects", title: "Projects", text: "Add, edit and remove portfolio projects.", icon: FolderKanban },
   { to: "/admin/skills", title: "Skills", text: "Manage skills, categories and proficiency.", icon: Wrench },
+  { to: "/admin/profile", title: "Portfolio Profile", text: "Edit your introduction, title, location and hero video.", icon: UserRound },
+  { to: "/admin/education", title: "Education", text: "Add, edit and remove education history.", icon: GraduationCap },
+  { to: "/admin/experience", title: "Experience", text: "Manage internships, jobs, responsibilities and technologies.", icon: BriefcaseBusiness },
 ];
 
 const AdminDashboard = () => (

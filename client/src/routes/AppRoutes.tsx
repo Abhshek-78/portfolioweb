@@ -11,6 +11,9 @@ import NotFound from "../pages/notfound/NotFound";
 import AdminLogin from "../pages/admin/AdminLogin";
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminSkills from "../pages/admin/AdminSkills";
+import AdminProfile from "../pages/admin/AdminProfile";
+import AdminEducation from "../pages/admin/AdminEducation";
+import AdminExperience from "../pages/admin/AdminExperience";
 function AppRoutes() {
   return (
     <Routes>
@@ -79,6 +82,30 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <AdminSkills />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/profile"
+        element={
+          <ProtectedRoute>
+            <AdminProfile />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/education"
+        element={
+          <ProtectedRoute>
+            <AdminEducation />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/experience"
+        element={
+          <ProtectedRoute>
+            <AdminExperience />
           </ProtectedRoute>
         }
       />

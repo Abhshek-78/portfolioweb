@@ -5,6 +5,10 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const portfolioProfileRoutes = require("./routes/portfolioProfileRoutes");
+const educationRoutes = require("./routes/educationRoutes");
+const experienceRoutes = require("./routes/experienceRoutes");
+const seedLegacyEducation = require("./scripts/seedLegacyEducation");
 const app = express();
 const cookieParser = require("cookie-parser");
 const skillRoutes = require("./routes/skillRoutes");
@@ -27,6 +31,36 @@ app.use(cors({
     credentials: true,
 }));
 app.use("/api/auth", authRoutes);
+app.use("/api/profile", (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            success: false,
+            message: "Database is unavailable. Check the MongoDB Atlas connection.",
+        });
+    }
+    next();
+});
+app.use("/api/profile", portfolioProfileRoutes);
+app.use("/api/education", (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            success: false,
+            message: "Database is unavailable. Check the MongoDB Atlas connection.",
+        });
+    }
+    next();
+});
+app.use("/api/education", educationRoutes);
+app.use("/api/experience", (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            success: false,
+            message: "Database is unavailable. Check the MongoDB Atlas connection.",
+        });
+    }
+    next();
+});
+app.use("/api/experience", experienceRoutes);
 
 
 
@@ -49,8 +83,9 @@ app.use("/api/skills", skillRoutes);
 const startServer = async () => {
     try {
         await connectDB();
+        await seedLegacyEducation();
     } catch (error) {
-        console.error("Server started without a database connection.");
+        console.error("Server started without a complete database initialization:", error.message);
     }
 
     app.listen(process.env.PORT, () => {

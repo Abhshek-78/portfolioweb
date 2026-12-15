@@ -3,12 +3,14 @@ import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
+import { MapPin } from "lucide-react";
 import { portfolio } from "../../constants/portfolio";
+import type { PortfolioProfile } from "../../types/portfolioProfile";
 
 // 1. Import the video asset directly
 import heroVideo from "../../assets/videos/rightvideo.mp4";
 
-function Hero() {
+function Hero({ profile }: { profile: PortfolioProfile }) {
   const [typedName, setTypedName] = useState("");
   const fullName = portfolio.personal.name;
 
@@ -90,8 +92,13 @@ function Hero() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="mt-3 text-xl font-semibold text-zinc-300 md:text-2xl"
             >
-              {portfolio.personal.role}
+              {profile.role}
             </motion.h2>
+
+            <p className="mt-3 flex items-center gap-2 text-sm text-zinc-400">
+              <MapPin size={16} className="text-[#FACC15]" />
+              {profile.location}
+            </p>
 
             <motion.p
               initial={{ opacity: 0, x: -28 }}
@@ -185,7 +192,7 @@ function Hero() {
           className="relative min-h-[55vh] md:min-h-screen"
         >
           <video
-            src={heroVideo}
+            src={profile.heroVideo || heroVideo}
             autoPlay
             loop
             muted

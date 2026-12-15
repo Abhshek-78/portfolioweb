@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { about, statistics } from "../../constants/about";
+import { statistics } from "../../constants/about";
 import { skills } from "../../constants/skill";
 import { iconMap } from "../Skills/iconMap";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import StatsCard from "./StatsCard";
 import EducationTimeline from "../about/EducationTimeline";
+import ExperienceTimeline from "./ExperienceTimeline";
+import type { Education } from "../../types/education";
+import type { Experience } from "../../types/experience";
 
 type Stat = (typeof statistics)[number];
 
@@ -178,7 +181,15 @@ function StatModal({ stat, onClose }: { stat: Stat; onClose: () => void }) {
   );
 }
 
-function About() {
+function About({
+  introduction,
+  education,
+  experiences,
+}: {
+  introduction: string;
+  education: Education[];
+  experiences: Experience[];
+}) {
   const [selectedStat, setSelectedStat] = useState<Stat | null>(null);
 
   return (
@@ -199,7 +210,7 @@ function About() {
             </span>
           </h2>
           <p className="mt-5 text-sm leading-8 text-zinc-400 md:text-base">
-            {about.introduction}
+            {introduction}
           </p>
         </motion.div>
 
@@ -222,7 +233,8 @@ function About() {
           ))}
         </div>
 
-        <EducationTimeline />
+        <EducationTimeline education={education} />
+        <ExperienceTimeline experiences={experiences} />
       </div>
 
       <AnimatePresence>

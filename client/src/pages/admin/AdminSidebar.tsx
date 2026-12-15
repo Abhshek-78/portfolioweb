@@ -7,6 +7,8 @@ import {
   PenSquare,
   BarChart3,
   LogOut,
+  GraduationCap,
+  BriefcaseBusiness,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -14,6 +16,8 @@ const links = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/skills", label: "Skills", icon: Wrench },
+  { to: "/admin/education", label: "Education", icon: GraduationCap },
+  { to: "/admin/experience", label: "Experience", icon: BriefcaseBusiness },
   { to: "/admin/blog", label: "Blog", icon: PenSquare },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
 ];
