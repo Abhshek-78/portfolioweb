@@ -499,30 +499,34 @@ function Terminal({ onClose }: TerminalProps) {
       onClick={onClose}
     >
       <div
-        className="flex h-[min(600px,85vh)] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-green-500/30 bg-[#0c0c0c] shadow-2xl shadow-green-500/10"
+        className="flex h-[min(600px,85vh)] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0C] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#171717] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-white/10 bg-[#141416] px-4 py-3">
           <div className="flex items-center gap-3">
             <div className="flex gap-2">
-              <button onClick={onClose} aria-label="Close terminal">
-                <X size={15} className="text-red-500" />
+              <button
+                onClick={onClose}
+                aria-label="Close terminal"
+                className="transition-colors hover:text-[#FACC15]"
+              >
+                <X size={15} className="text-red-400" />
               </button>
-              <Minus size={15} className="text-yellow-400" />
-              <Square size={13} className="text-green-500" />
+              <Minus size={15} className="text-green-300" />
+              <Square size={13} className="text-white-500" />
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-300">
-              <TerminalIcon size={15} />
+            <div className="flex items-center gap-2 text-sm text-zinc-300">
+              <TerminalIcon size={15} className="text-[#FACC15]" />
               <a
                 href="mailto:visitor@abhishek.dev"
                 onClick={(event) => event.stopPropagation()}
-                className="text-emerald-400 hover:underline"
+                className="text-[#FACC15] hover:underline"
               >
                 visitor@abhishek.dev
               </a>
               <span className="text-zinc-500">:</span>
-              <span className="text-cyan-300">{promptPath}</span>
-              <span className="text-amber-300">$</span>
+              <span className="text-zinc-300">{promptPath}</span>
+              <span className="text-[#FACC15]">$</span>
             </div>
           </div>
         </div>
@@ -539,15 +543,15 @@ function Terminal({ onClose }: TerminalProps) {
                     <a
                       href="mailto:visitor@abhishek.dev"
                       onClick={(event) => event.stopPropagation()}
-                      className="text-emerald-400 hover:underline"
+                      className="text-[#FACC15] hover:underline"
                     >
                       visitor@abhishek.dev
                     </a>
                     <span className="text-zinc-500">:</span>
-                    <span className="text-cyan-300">{entry.path}</span>
-                    <span className="text-amber-300">$ </span>
+                    <span className="text-zinc-300">{entry.path}</span>
+                    <span className="text-[#FACC15]">$ </span>
                   </span>
-                  <pre className="min-w-0 whitespace-pre-wrap break-words text-white">
+                  <pre className="min-w-0 whitespace-pre-wrap break-words text-zinc-400">
                     {entry.text}
                   </pre>
                 </div>
@@ -556,10 +560,10 @@ function Terminal({ onClose }: TerminalProps) {
                   key={index}
                   className={`ml-1 whitespace-pre-wrap break-words border-l border-white/10 pl-4 ${
                     entry.kind === "system"
-                      ? "text-zinc-400"
+                      ? "text-yellow-400"
                       : entry.kind === "error"
                         ? "text-red-300"
-                        : "text-slate-200"
+                        : "text-green-400"
                   }`}
                 >
                   {entry.text}
@@ -572,20 +576,20 @@ function Terminal({ onClose }: TerminalProps) {
               <a
                 href="mailto:visitor@abhishek.dev"
                 onClick={(event) => event.stopPropagation()}
-                className="text-emerald-400 hover:underline"
+                className="text-[#FACC15] hover:underline"
               >
                 visitor@abhishek.dev
               </a>
               <span className="text-zinc-500">:</span>
-              <span className="text-cyan-300">{promptPath}</span>
-              <span className="text-amber-300">$</span>
+              <span className="text-zinc-300">{promptPath}</span>
+              <span className="text-[#FACC15]">$</span>
             </span>
             <input
               ref={inputRef}
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent text-green-400 outline-none"
+              className="w-full bg-transparent text-[#FACC15] outline-none"
               autoComplete="off"
               spellCheck={false}
               aria-label="Terminal command input"
@@ -594,8 +598,8 @@ function Terminal({ onClose }: TerminalProps) {
           <div ref={bottomRef} />
         </div>
 
-        <div className="border-t border-white/10 px-4 py-2 text-xs text-gray-500">
-          Type <span className="text-green-400">help</span> for commands · ESC
+        <div className="border-t border-white/10 px-4 py-2 text-xs text-zinc-500">
+          Type <span className="text-[#FACC15]">help</span> for commands · ESC
           to close · ↑ ↓ for command history
         </div>
       </div>

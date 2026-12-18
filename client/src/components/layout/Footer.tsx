@@ -18,7 +18,7 @@ const contactDetails = [
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-black py-16 text-white">
+    <footer id="contact" className="relative overflow-hidden border-t border-white/10 bg-black py-16 text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(250,204,21,0.1),_transparent_45%)]" />
 
       <div className="relative mx-auto max-w-7xl px-6">

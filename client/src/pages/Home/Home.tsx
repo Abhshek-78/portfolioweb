@@ -11,6 +11,7 @@ import { education as legacyEducation } from "../../constants/about";
 import type { PortfolioProfile } from "../../types/portfolioProfile";
 import type { Education } from "../../types/education";
 import type { Experience } from "../../types/experience";
+import PortfolioGuide from "../../components/chatbot/PortfolioGuide";
 
 const initialEducation: Education[] = legacyEducation.map((item) => {
   const [startYear, endYear] = item.year.split(" - ");
@@ -75,6 +76,8 @@ function Home() {
         experiences={experiences}
       />
       <Project />
+      <PortfolioGuide />
+
     </>
   );
 }

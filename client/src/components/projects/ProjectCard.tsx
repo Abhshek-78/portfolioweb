@@ -10,6 +10,7 @@ type ProjectProps = {
   live: string;
 };
 
+
 function ProjectCard({
   title,
   description,
@@ -41,7 +42,7 @@ function ProjectCard({
         />
       </div>
 
-      <div className="relative p-6">
+      <div id="projects" className="relative p-6">
         <h3 className="text-2xl font-bold text-white">{title}</h3>
 
         <p className="mt-4 text-gray-400">{description}</p>
@@ -61,7 +62,7 @@ function ProjectCard({
           ))}
         </div>
 
-        <div className="mt-6 flex gap-4">
+        <div id="projects"  className="mt-6 flex gap-4">
           <motion.a
             href={github}
             target="_blank"

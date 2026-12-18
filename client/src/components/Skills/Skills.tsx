@@ -149,7 +149,7 @@ function Skills() {
   const glowY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <section className="relative overflow-hidden bg-black py-24 text-white">
+    <section id="skills" className="relative overflow-hidden bg-black py-24 text-white">
       <motion.div
         style={{ y: glowY }}
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(250,204,21,0.12),_transparent_42%)]"

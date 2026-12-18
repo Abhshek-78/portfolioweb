@@ -12,6 +12,7 @@ const seedLegacyEducation = require("./scripts/seedLegacyEducation");
 const app = express();
 const cookieParser = require("cookie-parser");
 const skillRoutes = require("./routes/skillRoutes");
+const chatRoutes = require("./routes/chatRoutes");
 const allowedOrigins = new Set([
     process.env.CLIENT_URL,
     "http://localhost:5173",
@@ -80,6 +81,7 @@ app.get('/',(req,res)=>{
 });
 
 app.use("/api/skills", skillRoutes);
+app.use("/api/chat", chatRoutes);
 const startServer = async () => {
     try {
         await connectDB();

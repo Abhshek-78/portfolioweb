@@ -43,7 +43,7 @@ function Hero({ profile }: { profile: PortfolioProfile }) {
   }, [fullName]);
 
   return (
-    <section className="min-h-screen overflow-hidden bg-black text-white mt-0.5 ">
+    <section   id="home" className="min-h-screen overflow-hidden bg-black text-white mt-0.5 ">
       <div className="grid min-h-screen md:grid-cols-2 pt-0.5">
         {/* Left Column */}
         <motion.div

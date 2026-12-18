@@ -5,7 +5,7 @@ function EducationTimeline({ education }: { education: Education[] }) {
   if (education.length === 0) return null;
 
   return (
-    <div className="mt-16 rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 md:p-8">
+    <div id="education" className="mt-16 rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 md:p-8">
       <div className="mb-8 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#FACC15]">
           Education
