@@ -14,6 +14,7 @@ import AdminSkills from "../pages/admin/AdminSkills";
 import AdminProfile from "../pages/admin/AdminProfile";
 import AdminEducation from "../pages/admin/AdminEducation";
 import AdminExperience from "../pages/admin/AdminExperience";
+import AdminResume from "../pages/admin/AdminResume";
 function AppRoutes() {
   return (
     <Routes>
@@ -106,6 +107,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <AdminExperience />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/resume"
+        element={
+          <ProtectedRoute>
+            <AdminResume />
           </ProtectedRoute>
         }
       />

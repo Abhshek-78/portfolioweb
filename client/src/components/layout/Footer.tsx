@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Download } from "lucide-react";
 import { SiGithub, SiHackerrank, SiLeetcode } from "react-icons/si";
 import { contact } from "../../constants/contact";
+import { getResumeDownloadUrl } from "../../services/resumeService";
 
 const socialLinks = [
   { name: "GitHub", url: contact.github, icon: <SiGithub /> },
@@ -112,8 +113,7 @@ function Footer() {
               Get a full copy of my experience, projects, and skills.
             </p>
             <motion.a
-              href={contact.resume}
-              download
+              href={getResumeDownloadUrl()}
               whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(250,204,21,0.4)" }}
               whileTap={{ scale: 0.96 }}
               className="mt-5 flex items-center gap-2 bg-[#FACC15] px-6 py-3 font-semibold text-black transition"

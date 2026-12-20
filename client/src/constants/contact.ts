@@ -6,5 +6,4 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/abhishek-379948289/",
   hackerrank: "https://www.hackerrank.com/profile/abhi_2005arya",
   leetcode: "https://leetcode.com/u/A_bhiShek_78/",
-  resume: "/resume.pdf", // place your resume PDF in client/public/resume.pdf
 };

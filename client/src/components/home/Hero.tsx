@@ -6,6 +6,7 @@ import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
 import { MapPin } from "lucide-react";
 import { portfolio } from "../../constants/portfolio";
 import type { PortfolioProfile } from "../../types/portfolioProfile";
+import { getResumeDownloadUrl } from "../../services/resumeService";
 
 // 1. Import the video asset directly
 import heroVideo from "../../assets/videos/rightvideo.mp4";
@@ -118,7 +119,7 @@ function Hero({ profile }: { profile: PortfolioProfile }) {
               className="mt-8 flex flex-wrap gap-4"
             >
               <motion.a
-                href={portfolio.personal.resume}
+                href={getResumeDownloadUrl()}
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}

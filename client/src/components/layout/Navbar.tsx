@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Terminal as TerminalIcon } from "lucide-react";
 import Terminal from "../common/Terminal";
+import { getResumeDownloadUrl } from "../../services/resumeService";
 
 function Navbar() {
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -37,12 +38,12 @@ function Navbar() {
               Terminal
             </button>
 
-            <Link
-              to="/resume"
+            <a
+              href={getResumeDownloadUrl()}
               className="rounded-full border border-black/20 px-4 py-2 text-sm font-bold transition hover:bg-black hover:text-[#FACC15]"
             >
               Resume
-            </Link>
+            </a>
           </div>
         </div>
       </nav>

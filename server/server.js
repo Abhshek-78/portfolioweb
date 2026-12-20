@@ -1,5 +1,6 @@
 const express=require('express');
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 const projectRoutes=require('./routes/projectRoute');
 const cors = require("cors");
 const mongoose = require("mongoose");
@@ -13,6 +14,7 @@ const app = express();
 const cookieParser = require("cookie-parser");
 const skillRoutes = require("./routes/skillRoutes");
 const chatRoutes = require("./routes/chatRoutes");
+const resumeRoutes = require("./routes/resumeRoutes");
 const allowedOrigins = new Set([
     process.env.CLIENT_URL,
     "http://localhost:5173",
@@ -42,6 +44,16 @@ app.use("/api/profile", (req, res, next) => {
     next();
 });
 app.use("/api/profile", portfolioProfileRoutes);
+app.use("/api/resume", (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            success: false,
+            message: "Database is unavailable. Check the MongoDB Atlas connection.",
+        });
+    }
+    next();
+});
+app.use("/api/resume", resumeRoutes);
 app.use("/api/education", (req, res, next) => {
     if (mongoose.connection.readyState !== 1) {
         return res.status(503).json({

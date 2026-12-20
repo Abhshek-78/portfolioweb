@@ -8,7 +8,6 @@ export const portfolio = {
     phone: "+91-7897952254",
     location: " knowledge park 1 Greater Noida, India 201310 ",
     video: "videos/rightvideo.mp4",
-    resume: "/resume.pdf",
   },
 
   social: {
