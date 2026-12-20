@@ -11,36 +11,55 @@ import { getResumeDownloadUrl } from "../../services/resumeService";
 // 1. Import the video asset directly
 import heroVideo from "../../assets/videos/rightvideo.mp4";
 
+const letterDirections = [
+  { x: -32, y: -24 },
+  { x: 32, y: -24 },
+  { x: -32, y: 24 },
+  { x: 32, y: 24 },
+  { x: 0, y: -32 },
+  { x: 0, y: 32 },
+  { x: -36, y: 0 },
+  { x: 36, y: 0 },
+];
+
 function Hero({ profile }: { profile: PortfolioProfile }) {
-  const [typedName, setTypedName] = useState("");
+  const [typedText, setTypedText] = useState("");
   const fullName = portfolio.personal.name;
 
   useEffect(() => {
-    let index = 0;
+    let characterIndex = 0;
     let isDeleting = false;
+    let timeoutId: number;
 
-    const interval = window.setInterval(() => {
+    const advanceTyping = () => {
       if (!isDeleting) {
-        index += 1;
-        setTypedName(fullName.slice(0, index));
+        characterIndex += 1;
+        setTypedText(fullName.slice(0, characterIndex));
 
-        if (index === fullName.length) {
+        if (characterIndex === fullName.length) {
           isDeleting = true;
-          window.setTimeout(() => {
-            setTypedName("");
-          }, 700);
+          timeoutId = window.setTimeout(advanceTyping, 2000);
+          return;
         }
-      } else {
-        index -= 1;
-        setTypedName(fullName.slice(0, index));
 
-        if (index === 0) {
-          isDeleting = false;
-        }
+        timeoutId = window.setTimeout(advanceTyping, 120);
+        return;
       }
-    }, 115);
 
-    return () => window.clearInterval(interval);
+      characterIndex -= 1;
+      setTypedText(fullName.slice(0, characterIndex));
+
+      if (characterIndex === 0) {
+        isDeleting = false;
+        timeoutId = window.setTimeout(advanceTyping, 120);
+        return;
+      }
+
+      timeoutId = window.setTimeout(advanceTyping, 60);
+    };
+
+    timeoutId = window.setTimeout(advanceTyping, 120);
+    return () => window.clearTimeout(timeoutId);
   }, [fullName]);
 
   return (
@@ -62,27 +81,30 @@ function Hero({ profile }: { profile: PortfolioProfile }) {
               className="min-h-[1.2em] text-5xl font-black tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
               aria-label={fullName}
             >
-              {typedName.split("").map((character, index) => (
-                <motion.span
-                  key={`${character}-${index}`}
-                  initial={{
-                    opacity: 0,
-                    x: index % 2 === 0 ? -80 : 80,
-                    y: index % 3 === 0 ? -60 : 60,
-                    rotate: index % 2 === 0 ? -18 : 18,
-                  }}
-                  animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 170,
-                    damping: 16,
-                    delay: 0.02,
-                  }}
-                  className="inline-block bg-gradient-to-r from-[#FACC15] via-[#fde68a] to-white bg-clip-text text-transparent"
-                >
-                  {character === " " ? "\u00a0" : character}
-                </motion.span>
-              ))}
+              {typedText.split("").map((character, index) => {
+                const direction =
+                  letterDirections[index % letterDirections.length];
+
+                return (
+                  <motion.span
+                    key={`${character}-${index}`}
+                    initial={{
+                      opacity: 0,
+                      x: direction.x,
+                      y: direction.y,
+                    }}
+                    animate={{ opacity: 1, x: 0, y: 0 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 220,
+                      damping: 20,
+                    }}
+                    className="inline-block bg-gradient-to-r from-[#FACC15] via-[#fde68a] to-white bg-clip-text text-transparent"
+                  >
+                    {character === " " ? "\u00a0" : character}
+                  </motion.span>
+                );
+              })}
               <span className="ml-2 inline-block h-12 w-[3px] animate-pulse bg-[#FACC15] align-middle sm:h-14 md:h-16" />
             </motion.h1>
 

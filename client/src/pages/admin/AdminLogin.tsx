@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Loader2, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -12,7 +12,11 @@ import {
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const { checkAuth } = useAuth();
+  const {
+    checkAuth,
+    isAuthenticated,
+    loading: authLoading,
+  } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -25,14 +29,34 @@ const AdminLogin = () => {
       setLoading(true);
       setError("");
       await loginAdmin(email, password);
-      await checkAuth();
-      navigate("/admin");
+      const authenticated = await checkAuth();
+      if (!authenticated) {
+        setError("Login succeeded, but the admin session could not be verified.");
+        return;
+      }
+      navigate("/admin", { replace: true });
     } catch {
       setError("Login failed. Check your email and password.");
     } finally {
       setLoading(false);
     }
   };
+
+  if (authLoading) {
+    return (
+      <main
+        role="status"
+        aria-live="polite"
+        className="flex min-h-screen items-center justify-center bg-black text-sm text-zinc-400"
+      >
+        Verifying admin session...
+      </main>
+    );
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/admin" replace />;
+  }
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-6 py-12 text-white">

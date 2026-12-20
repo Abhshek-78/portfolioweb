@@ -76,6 +76,7 @@ const loginAdmin = async (req, res) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+      path: "/",
       maxAge: 24 * 60 * 60 * 1000,
     });
 
@@ -120,9 +121,11 @@ const getCurrentAdmin = async (req, res) => {
 
 const logoutAdmin = async (req, res) => {
   try {
-    res.cookie("admin_token", "", {
+    res.clearCookie("admin_token", {
       httpOnly: true,
-      expires: new Date(0)
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
     });
 
     res.status(200).json({

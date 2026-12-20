@@ -11,7 +11,7 @@ const {
 
 const protect = require("../middleware/authMiddleware");
 
-router.post("/create-admin", createAdmin);
+router.post("/create-admin", protect, createAdmin);
 
 router.post("/login", loginAdmin);
 

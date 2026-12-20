@@ -42,22 +42,28 @@ const sections: SectionInfo[] = [
     id: "skills",
     title: "My Skills",
     message:
-      "Here you can explore my technical skills, technologies, and tools that I use to build applications.",
+      "Here you can explore my technical skills, technologies, and tools that I use to build applications.Click on moving skill to get detail",
   },
   {
     id: "about",
     title: "About Me",
     message:
-      "Want to know more about me? Explore my background, professional experience, and achievements here.",
+      "Want to know more about me? Explore my background, professional experience, and achievements here. Click on certificate to get all certificate " ,
+  },
+  {
+    id: "education",
+    title: "Academic Timeline",
+    message:
+      "Explore my academic background, including my degree, institutions, and study timeline.",
   },
   {
     id: "projects",
     title: "My Projects",
     message:
-      "This is where you can explore the projects I've built and the technologies I've used.",
+      "Explore my projects, the technologies I used, and links to their GitHub repositories and live demos.",
   },
 ];
-const ignoredSectionIds = ["education", "contact"];
+const ignoredSectionIds = ["contact"];
 
 function PortfolioGuide() {
   const [activeSection, setActiveSection] = useState<SectionInfo | null>(
@@ -113,14 +119,21 @@ function PortfolioGuide() {
             section,
             entry: observedSections.get(section.id),
           }))
-          .filter(({ entry }) => entry?.isIntersecting)
-          .sort(
-            (a, b) =>
-              (b.entry?.intersectionRatio ?? 0) -
-              (a.entry?.intersectionRatio ?? 0),
+          .filter(
+            (item): item is { section: SectionInfo; entry: IntersectionObserverEntry } =>
+              Boolean(item.entry?.isIntersecting),
           );
 
-        setActiveSection(visibleSections[0]?.section ?? null);
+        const educationSection = visibleSections.find(
+          ({ section }) => section.id === "education",
+        );
+        const activeSections = visibleSections
+          .sort(
+            (a, b) =>
+              b.entry.intersectionRatio - a.entry.intersectionRatio,
+          );
+
+        setActiveSection(educationSection?.section ?? activeSections[0]?.section ?? null);
       },
       {
         threshold: [0.2, 0.4, 0.6],

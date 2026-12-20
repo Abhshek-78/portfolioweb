@@ -1,4 +1,5 @@
-import { NavLink } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   LayoutDashboard,
@@ -26,6 +27,23 @@ const links = [
 
 const AdminSidebar = () => {
   const { logout } = useAuth();
+  const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
+  const handleLogout = async () => {
+    try {
+      setLoggingOut(true);
+      setLogoutError("");
+      await logout();
+      navigate("/admin/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+      setLogoutError("Logout failed. Please try again.");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   return (
     <aside className="z-40 flex flex-col border-b border-white/10 bg-black/90 backdrop-blur-md md:fixed md:inset-y-0 md:left-0 md:w-64 md:border-b-0 md:border-r">
@@ -72,13 +90,19 @@ const AdminSidebar = () => {
       </nav>
 
       <div className="hidden p-3 md:block">
+        {logoutError && (
+          <p role="alert" className="mb-2 text-sm text-red-400">
+            {logoutError}
+          </p>
+        )}
         <motion.button
-          onClick={logout}
+          onClick={() => void handleLogout()}
+          disabled={loggingOut}
           whileHover={{ scale: 1.03, backgroundColor: "rgba(239,68,68,0.1)" }}
           whileTap={{ scale: 0.97 }}
-          className="flex w-full items-center gap-3 border border-red-500/30 px-4 py-3 text-sm font-semibold text-red-400"
+          className="flex w-full items-center gap-3 border border-red-500/30 px-4 py-3 text-sm font-semibold text-red-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <LogOut size={18} /> Logout
+          <LogOut size={18} /> {loggingOut ? "Logging out..." : "Logout"}
         </motion.button>
       </div>
     </aside>

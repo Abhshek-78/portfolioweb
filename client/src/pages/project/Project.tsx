@@ -30,7 +30,7 @@ function Project() {
     loadProjects();
   }, []);
   return (
-    <section className="relative overflow-hidden bg-[#0A0A0C] py-24 text-white">
+    <section id="projects" className="relative overflow-hidden bg-[#0A0A0C] py-24 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(250,204,21,0.11),_transparent_40%)]" />
 
       <div className="relative mx-auto max-w-7xl px-6">

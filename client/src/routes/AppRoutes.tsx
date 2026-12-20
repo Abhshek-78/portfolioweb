@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import ProtectedRoute from "../components/ProtectedRoute";
+import ProtectedRoute from "../components/ProtectedRoute.tsx";
 import MainLayout from "../layouts/MainLayout";
 
 import Home from "../pages/Home/Home";
