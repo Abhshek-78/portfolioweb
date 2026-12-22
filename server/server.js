@@ -15,11 +15,28 @@ const cookieParser = require("cookie-parser");
 const skillRoutes = require("./routes/skillRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
+const normalizeOrigin = (configuredOrigin) => {
+    const origin = configuredOrigin.trim();
+    const url = new URL(
+        /^[a-z][a-z\d+.-]*:\/\//i.test(origin) ? origin : `https://${origin}`,
+    );
+
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+        throw new Error("CLIENT_URL entries must use HTTP or HTTPS.");
+    }
+
+    return url.origin;
+};
+const configuredOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+    .map(normalizeOrigin);
 const allowedOrigins = new Set([
-    process.env.CLIENT_URL,
+    ...configuredOrigins,
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-].filter(Boolean));
+]);
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({

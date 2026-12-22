@@ -22,3 +22,15 @@ repository and select the repository's root `render.yaml`.
 The API health check at `/health` reports unhealthy until MongoDB is connected.
 The resume upload uses MongoDB GridFS, so it does not depend on ephemeral
 instance storage.
+
+## Vercel frontend with the Render API
+
+If the frontend is hosted on Vercel instead of the Render Static Site:
+
+1. In Vercel, set `VITE_API_URL` to the Render API URL ending in `/api`, then
+   redeploy the frontend.
+2. In the Render API service, set `CLIENT_URL` to the exact Vercel origin
+   (scheme and hostname only, with no path). Multiple origins can be
+   comma-separated. Save the setting and redeploy/restart the API service.
+
+Do not use `*` for `CLIENT_URL`; the API uses credentialed requests.
