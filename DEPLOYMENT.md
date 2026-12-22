@@ -25,7 +25,9 @@ instance storage.
 
 ## Vercel frontend with the Render API
 
-If the frontend is hosted on Vercel instead of the Render Static Site:
+The Vercel frontend uses React Router. Keep the Vercel project root set to
+`client`; `client/vercel.json` rewrites direct route requests to the SPA entry
+point so URLs such as `/admin/login` work on refresh and direct navigation.
 
 1. In Vercel, set `VITE_API_URL` to the Render API URL ending in `/api`, then
    redeploy the frontend.
