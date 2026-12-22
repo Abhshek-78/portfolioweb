@@ -36,3 +36,7 @@ point so URLs such as `/admin/login` work on refresh and direct navigation.
    comma-separated. Save the setting and redeploy/restart the API service.
 
 Do not use `*` for `CLIENT_URL`; the API uses credentialed requests.
+
+The admin cookie is `SameSite=None; Secure` when `NODE_ENV=production`, which
+is required when the Vercel frontend calls the Render API across sites. Ensure
+`NODE_ENV` is set to `production` on the Render API service and redeploy it.

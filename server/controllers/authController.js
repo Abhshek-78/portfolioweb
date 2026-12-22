@@ -1,6 +1,12 @@
 const bcrypt = require("bcrypt");
 const Admin = require("../models/Admin");
 const jwt = require("jsonwebtoken");
+const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/",
+};
 
 const createAdmin = async (req, res) => {
   try {
@@ -73,10 +79,7 @@ const loginAdmin = async (req, res) => {
     );
 
     res.cookie("admin_token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
+      ...authCookieOptions,
       maxAge: 24 * 60 * 60 * 1000,
     });
 
@@ -121,12 +124,7 @@ const getCurrentAdmin = async (req, res) => {
 
 const logoutAdmin = async (req, res) => {
   try {
-    res.clearCookie("admin_token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-    });
+    res.clearCookie("admin_token", authCookieOptions);
 
     res.status(200).json({
       success: true,
