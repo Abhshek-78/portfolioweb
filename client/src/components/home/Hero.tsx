@@ -9,7 +9,7 @@ import type { PortfolioProfile } from "../../types/portfolioProfile";
 import { getResumeDownloadUrl } from "../../services/resumeService";
 
 // 1. Import the video asset directly
-import heroVideo from "../../assets/videos/rightvideo.mp4";
+import heroVideo from "../../assets/videos/rightvideo.mp4"; 
 
 const letterDirections = [
   { x: -32, y: -24 },
@@ -220,7 +220,7 @@ function Hero({ profile }: { profile: PortfolioProfile }) {
             loop
             muted
             playsInline
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-[430%]  object-cover"
           />
         </motion.div>
       </div>

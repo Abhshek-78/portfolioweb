@@ -88,6 +88,15 @@ app.use("/api/projects", (req, res, next) => {
 });
 app.use("/api/projects", projectRoutes);
 
+
+app.get("/health", (_req, res) => {
+    const databaseConnected = mongoose.connection.readyState === 1;
+
+    res.status(databaseConnected ? 200 : 503).json({
+        status: databaseConnected ? "ok" : "unavailable",
+    });
+});
+
 app.get('/',(req,res)=>{
     res.send('server in live ');
 });
@@ -102,8 +111,9 @@ const startServer = async () => {
         console.error("Server started without a complete database initialization:", error.message);
     }
 
-    app.listen(process.env.PORT, () => {
-        console.log(`http://localhost:${process.env.PORT}`);
+    const port = Number(process.env.PORT) || 3000;
+    app.listen(port, "0.0.0.0", () => {
+        console.log(`Server listening on port ${port}`);
     });
 };
 
