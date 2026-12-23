@@ -15,6 +15,7 @@ const cookieParser = require("cookie-parser");
 const skillRoutes = require("./routes/skillRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
+const certificateRoutes = require("./routes/certificateRoutes");
 const normalizeOrigin = (configuredOrigin) => {
     const origin = configuredOrigin.trim();
     const url = new URL(
@@ -71,6 +72,16 @@ app.use("/api/resume", (req, res, next) => {
     next();
 });
 app.use("/api/resume", resumeRoutes);
+app.use("/api/certificates", (req, res, next) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({
+            success: false,
+            message: "Database is unavailable. Check the MongoDB Atlas connection.",
+        });
+    }
+    next();
+});
+app.use("/api/certificates", certificateRoutes);
 app.use("/api/education", (req, res, next) => {
     if (mongoose.connection.readyState !== 1) {
         return res.status(503).json({

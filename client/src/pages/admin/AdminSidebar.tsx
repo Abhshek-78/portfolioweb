@@ -11,6 +11,7 @@ import {
   GraduationCap,
   BriefcaseBusiness,
   FileText,
+  Award,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -21,6 +22,7 @@ const links = [
   { to: "/admin/education", label: "Education", icon: GraduationCap },
   { to: "/admin/experience", label: "Experience", icon: BriefcaseBusiness },
   { to: "/admin/resume", label: "Resume", icon: FileText },
+  { to: "/admin/certificates", label: "Certificates", icon: Award },
   { to: "/admin/blog", label: "Blog", icon: PenSquare },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
 ];

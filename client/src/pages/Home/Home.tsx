@@ -12,6 +12,8 @@ import type { PortfolioProfile } from "../../types/portfolioProfile";
 import type { Education } from "../../types/education";
 import type { Experience } from "../../types/experience";
 import PortfolioGuide from "../../components/chatbot/PortfolioGuide";
+import { fetchCertificates } from "../../services/certificateService";
+import type { Certificate } from "../../types/certificate";
 
 const initialEducation: Education[] = legacyEducation.map((item) => {
   const [startYear, endYear] = item.year.split(" - ");
@@ -38,6 +40,7 @@ function Home() {
   const [profile, setProfile] = useState(defaultProfile);
   const [education, setEducation] = useState(initialEducation);
   const [experiences, setExperiences] = useState<Experience[]>([]);
+  const [certificates, setCertificates] = useState<Certificate[]>([]);
 
   useEffect(() => {
     const loadProfile = async () => {
@@ -64,6 +67,16 @@ function Home() {
     };
 
     void loadCareer();
+
+    const loadCertificates = async () => {
+      try {
+        setCertificates(await fetchCertificates());
+      } catch (error) {
+        console.error("Failed to load certificates:", error);
+      }
+    };
+
+    void loadCertificates();
   }, []);
 
   return (
@@ -74,6 +87,7 @@ function Home() {
         introduction={profile.introduction}
         education={education}
         experiences={experiences}
+        certificates={certificates}
       />
       <Project />
       <PortfolioGuide />

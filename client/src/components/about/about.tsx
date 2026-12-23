@@ -9,15 +9,9 @@ import EducationTimeline from "../about/EducationTimeline";
 import ExperienceTimeline from "./ExperienceTimeline";
 import type { Education } from "../../types/education";
 import type { Experience } from "../../types/experience";
+import type { Certificate } from "../../types/certificate";
 
 type Stat = (typeof statistics)[number];
-
-const certificateImages = Object.values(
-  import.meta.glob("../../assets/images/certificate/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG}", {
-    eager: true,
-    import: "default",
-  })
-) as string[];
 
 const AUTOPLAY_INTERVAL = 3000; // ms between auto-advances
 const RESUME_DELAY = 4000; // ms of inactivity before autoplay resumes after manual click
@@ -44,13 +38,14 @@ function TechnologyGrid() {
   );
 }
 
-function CertificateGallery() {
+function CertificateGallery({ certificates }: { certificates: Certificate[] }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1); // 1 = moving right-to-left (next), -1 = reverse (prev)
   const autoplayRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const count = certificateImages.length;
+  const count = certificates.length;
+  const activeIndex = index % count;
 
   const startAutoplay = () => {
     if (autoplayRef.current) clearInterval(autoplayRef.current);
@@ -86,7 +81,7 @@ function CertificateGallery() {
   if (count === 0) {
     return (
       <p className="mt-5 text-xs text-zinc-500">
-        No images found in src/assets/images/certificate/
+        No certificates have been added yet.
       </p>
     );
   }
@@ -105,7 +100,7 @@ function CertificateGallery() {
       <div className="relative h-48 w-full max-w-md overflow-hidden">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
-            key={index}
+            key={activeIndex}
             custom={direction}
             initial={{ x: direction > 0 ? 260 : -260, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
@@ -114,8 +109,8 @@ function CertificateGallery() {
             className="absolute inset-0 flex items-center justify-center"
           >
             <motion.img
-              src={certificateImages[index]}
-              alt={`Certificate ${index + 1}`}
+              src={certificates[activeIndex].imageUrl}
+              alt={certificates[activeIndex].title}
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
               className="h-44 w-auto border border-white/10 object-cover shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
@@ -134,11 +129,11 @@ function CertificateGallery() {
       </button>
 
       <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
-        {certificateImages.map((_, i) => (
+        {certificates.map((certificate, i) => (
           <span
-            key={i}
+            key={certificate._id}
             className={`h-1.5 w-1.5 rounded-full transition ${
-              i === index ? "bg-[#FACC15]" : "bg-white/20"
+              i === activeIndex ? "bg-[#FACC15]" : "bg-white/20"
             }`}
           />
         ))}
@@ -147,7 +142,15 @@ function CertificateGallery() {
   );
 }
 
-function StatModal({ stat, onClose }: { stat: Stat; onClose: () => void }) {
+function StatModal({
+  stat,
+  onClose,
+  certificates,
+}: {
+  stat: Stat;
+  onClose: () => void;
+  certificates: Certificate[];
+}) {
   return (
     <motion.div
       layoutId={`stat-${stat.title}`}
@@ -175,7 +178,7 @@ function StatModal({ stat, onClose }: { stat: Stat; onClose: () => void }) {
         </p>
 
         {stat.title === "Technologies" && <TechnologyGrid />}
-        {stat.title === "Certificates" && <CertificateGallery />}
+        {stat.title === "Certificates" && <CertificateGallery certificates={certificates} />}
       </div>
     </motion.div>
   );
@@ -185,10 +188,12 @@ function About({
   introduction,
   education,
   experiences,
+  certificates,
 }: {
   introduction: string;
   education: Education[];
   experiences: Experience[];
+  certificates: Certificate[];
 }) {
   const [selectedStat, setSelectedStat] = useState<Stat | null>(null);
 
@@ -248,7 +253,11 @@ function About({
             onClick={() => setSelectedStat(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-6 backdrop-blur-sm"
           >
-            <StatModal stat={selectedStat} onClose={() => setSelectedStat(null)} />
+            <StatModal
+              stat={selectedStat}
+              onClose={() => setSelectedStat(null)}
+              certificates={certificates}
+            />
           </motion.div>
         )}
       </AnimatePresence>

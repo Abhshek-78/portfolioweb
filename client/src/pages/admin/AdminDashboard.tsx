@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FolderKanban, Wrench, ArrowUpRight, UserRound, GraduationCap, BriefcaseBusiness, FileText } from "lucide-react";
+import { FolderKanban, Wrench, ArrowUpRight, UserRound, GraduationCap, BriefcaseBusiness, FileText, Award } from "lucide-react";
 import { panelClass } from "../../components/admin/adminStyles";
 
 const cards = [
@@ -10,6 +10,7 @@ const cards = [
   { to: "/admin/education", title: "Education", text: "Add, edit and remove education history.", icon: GraduationCap },
   { to: "/admin/experience", title: "Experience", text: "Manage internships, jobs, responsibilities and technologies.", icon: BriefcaseBusiness },
   { to: "/admin/resume", title: "Resume", text: "Upload, replace and remove your public resume PDF.", icon: FileText },
+  { to: "/admin/certificates", title: "Certificates", text: "Upload, edit and remove certificates and images.", icon: Award },
 ];
 
 const AdminDashboard = () => (
